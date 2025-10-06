@@ -13,7 +13,8 @@ class Post extends Model
     protected $fillable = [
         'slug',
         'title',
-        'author',
+        'author_id',
+        'category_id',
         'body',
         'image',
         'tags',

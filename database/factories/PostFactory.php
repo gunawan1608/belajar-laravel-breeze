@@ -24,20 +24,12 @@ class PostFactory extends Factory
             'title' => fake()->sentence(),
             'author_id' => User::factory(),
             'slug' => Str::slug(fake()->sentence()),
+            'category_id' => Category::factory(),
             'body' => fake()->realTextBetween(minNbChars:600, maxNbChars:1800),
             'tags' => fake()->word(),
             'image' => 'https://i.pinimg.com/736x/a2/9c/90/a29c9094ba13e87ea88f6d95f709839a.jpg',
             'author_image' => 'https://i.pinimg.com/736x/69/b7/c8/69b7c80deee6a7e78faf5056b3259506.jpg',
             'created_at' => now()
         ];
-    }
-
-    public function withCategories($min = 1, $max = 3){
-        return $this->afterCreating(function(Post $post) use ($min, $max){
-            $count = rand($min, $max);
-            $categories = Category::inRandomOrder()->take($count)->pluck('id');
-
-            $post->categories()->attach($categories);
-        });
     }
 }

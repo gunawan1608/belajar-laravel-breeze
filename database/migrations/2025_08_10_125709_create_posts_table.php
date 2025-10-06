@@ -23,6 +23,9 @@ return new class extends Migration
                 table: 'categories',
                 indexName: 'posts_category_id'
             );
+            $table->string('image');
+            $table->string('tags');
+            $table->string('author_image');
             $table->text('body');
             $table->timestamps();
         });
